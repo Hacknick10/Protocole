@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocole du Dimanche 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --ink: #1A1209;
+    --cream: #FAF6EE;
+    --warm: #F2EAD8;
+    --muted: #8A7D6A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+
+  header {
+    background: var(--ink); color: var(--cream);
+    padding: 44px 32px 36px; text-align: center; position: relative; overflow: hidden;
+  }
+  header::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,168,76,0.04) 40px, rgba(201,168,76,0.04) 41px);
+  }
+  .label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; font-weight: 500; }
+  header h1 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 5vw, 46px); font-weight: 900; line-height: 1.1; position: relative; }
+  header h1 span { color: var(--gold); }
+  header .subtitle { margin-top: 10px; color: rgba(250,246,238,0.55); font-size: 13px; letter-spacing: 1px; }
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 14px 0 0; opacity: 0.45; }
+  .ornament::before, .ornament::after { content: ''; height: 1px; width: 60px; background: var(--gold); }
+  .ornament span { color: var(--gold); font-size: 12px; }
+
+  .stats { display: flex; justify-content: center; background: var(--gold); flex-wrap: wrap; }
+  .stat { padding: 13px 24px; text-align: center; border-right: 1px solid rgba(26,18,9,0.15); }
+  .stat:last-child { border-right: none; }
+  .stat .num { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); display: block; }
+  .stat .lbl { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(26,18,9,0.6); }
+
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 20px 16px 8px; }
+  .person-badge { display: flex; align-items: center; gap: 7px; background: var(--warm); border: 1px solid rgba(201,168,76,0.3); border-radius: 100px; padding: 5px 12px 5px 6px; font-size: 13px; font-weight: 500; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: white; flex-shrink: 0; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 16px 14px 48px; }
+
+  .counter-section { background: var(--warm); border: 1px solid rgba(201,168,76,0.3); border-radius: 12px; margin: 8px 0 24px; padding: 16px; }
+  .counter-title { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .counters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .counter-item { display: flex; align-items: center; gap: 8px; background: var(--cream); border-radius: 100px; padding: 5px 14px 5px 6px; font-size: 13px; }
+  .counter-bar { width: 48px; height: 4px; border-radius: 2px; background: rgba(201,168,76,0.2); overflow: hidden; }
+  .counter-fill { height: 100%; border-radius: 2px; }
+
+  .month-section { margin-bottom: 26px; }
+  .month-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; padding: 10px 0 7px; border-bottom: 2px solid var(--gold); margin-bottom: 0; display: flex; align-items: center; gap: 10px; }
+  .month-num { background: var(--ink); color: var(--gold); font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 2px; padding: 3px 7px; border-radius: 3px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  tr { border-bottom: 1px solid rgba(201,168,76,0.18); transition: background 0.12s; }
+  tr:hover { background: var(--warm); }
+  td { padding: 10px 8px; font-size: 13px; vertical-align: middle; }
+  .td-num { width: 28px; text-align: center; font-size: 11px; color: var(--muted); }
+  .td-date { min-width: 100px; font-weight: 500; }
+  .td-date .day-label { font-size: 10px; color: var(--muted); font-weight: 300; display: block; }
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; background: var(--cream); border: 1px solid rgba(201,168,76,0.3); border-radius: 100px; padding: 3px 10px 3px 5px; font-size: 12px; font-weight: 500; }
+  .dot-sm { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 700; color: white; flex-shrink: 0; }
+
+  footer { text-align: center; padding: 28px 20px; font-size: 11px; color: var(--muted); border-top: 1px solid rgba(201,168,76,0.2); letter-spacing: 1px; }
+  .signature-block { margin-top: 24px; display: inline-block; text-align: center; }
+  .signature-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: 2px; font-style: italic; }
+  .signature-line { width: 140px; height: 1.5px; background: var(--gold); margin: 6px auto 4px; }
+  .signature-role { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="label">Planning officiel</div>
+  <h1>Protocole du <span>Dimanche</span></h1>
+  <div class="subtitle">Avril — Décembre 2026 · 4 personnes par dimanche</div>
+  <div class="ornament"><span>✦</span></div>
+</header>
+
+<div class="stats" id="stats"></div>
+<div class="legend" id="legend"></div>
+
+<div class="container">
+  <div class="counter-section">
+    <div class="counter-title">Passages par personne</div>
+    <div class="counters" id="counters"></div>
+  </div>
+  <div id="content"></div>
+</div>
+
+<footer>
+  Rotation équitable · 4 personnes / dimanche · 8 participants · 2026
+  
+</footer>
+
+<script>
+// Liste mise à jour : Laurinda → Florida, + Rubens
+const persons = ["Pato","Clotilde","Louise","Florida","Mahouli","Dinan","Enock","Rubens"];
+const colors  = ["#7C5C3E","#8B3A1E","#3A5F7C","#C97B2A","#7C4A7C","#5C6B3A","#3A5C5C","#A0522D"];
+const months_fr = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+
+function getSundays() {
+  const list = [];
+  let d = new Date(2026, 3, 19);
+  const end = new Date(2026, 11, 31);
+  while (d <= end) {
+    if (d.getDay() === 0) list.push(new Date(d));
+    d.setDate(d.getDate() + 1);
+  }
+  return list;
+}
+
+// C(8,4) = 70 combinaisons
+function getCombos() {
+  const combos = [];
+  const n = 8;
+  for (let a=0;a<n;a++)
+  for (let b=a+1;b<n;b++)
+  for (let c=b+1;c<n;c++)
+  for (let dd=c+1;dd<n;dd++)
+    combos.push([a,b,c,dd]);
+  return combos; // 70 combos
+}
+
+function buildRotation(sundays) {
+  const n = persons.length; // 8
+  const counts = new Array(n).fill(0);
+  const allCombos = getCombos();
+  const result = [];
+  const usedKeys = new Set();
+  const recentWindow = [];
+
+  for (let s = 0; s < sundays.length; s++) {
+    let bestCombo = null;
+    let bestScore = Infinity;
+
+    for (const combo of allCombos) {
+      const key = combo.join('-');
+      if (usedKeys.has(key)) continue;
+
+      // Balance counts
+      let score = combo.reduce((acc, i) => acc + counts[i] * 10, 0);
+
+      // Penalise repeating persons from last 2 sundays
+      const recent = recentWindow.slice(-8);
+      combo.forEach(i => { if (recent.includes(i)) score += 3; });
+
+      if (score < bestScore) { bestScore = score; bestCombo = combo; }
+    }
+
+    // Reset if all 70 combos used (won't happen for 37 sundays but safety net)
+    if (!bestCombo) {
+      usedKeys.clear();
+      bestCombo = allCombos.reduce((best, combo) => {
+        const sc = combo.reduce((a,i) => a + counts[i], 0);
+        const bs = best.reduce((a,i) => a + counts[i], 0);
+        return sc < bs ? combo : best;
+      });
+    }
+
+    usedKeys.add(bestCombo.join('-'));
+    bestCombo.forEach(i => { counts[i]++; recentWindow.push(i); });
+    result.push(bestCombo);
+  }
+  return { result, counts };
+}
+
+const sundays = getSundays();
+const { result: rotation, counts } = buildRotation(sundays);
+
+// Legend
+const legendEl = document.getElementById('legend');
+persons.forEach((p, i) => {
+  legendEl.innerHTML += `<div class="person-badge"><div class="dot" style="background:${colors[i]}">${p[0]}</div>${p}</div>`;
+});
+
+// Stats
+const minC = Math.min(...counts), maxC = Math.max(...counts);
+document.getElementById('stats').innerHTML = `
+  <div class="stat"><span class="num">${sundays.length}</span><span class="lbl">Dimanches</span></div>
+  <div class="stat"><span class="num">4</span><span class="lbl">Par dimanche</span></div>
+  <div class="stat"><span class="num">8</span><span class="lbl">Personnes</span></div>
+  <div class="stat"><span class="num">${minC}–${maxC}</span><span class="lbl">Passages / pers.</span></div>
+`;
+
+// Counters
+const countersEl = document.getElementById('counters');
+persons.forEach((p, i) => {
+  countersEl.innerHTML += `
+    <div class="counter-item">
+      <div class="dot" style="background:${colors[i]}">${p[0]}</div>
+      <span style="font-weight:500">${p}</span>
+      <div class="counter-bar"><div class="counter-fill" style="width:${(counts[i]/maxC)*100}%;background:${colors[i]}"></div></div>
+      <span style="font-size:12px;color:var(--muted);font-weight:600">${counts[i]}×</span>
+    </div>`;
+});
+
+// Group by month and render
+const byMonth = {};
+sundays.forEach((d, i) => {
+  const m = d.getMonth();
+  if (!byMonth[m]) byMonth[m] = [];
+  byMonth[m].push({ date: d, idx: i });
+});
+
+const content = document.getElementById('content');
+let globalNum = 1;
+
+Object.keys(byMonth).forEach(m => {
+  const section = document.createElement('div');
+  section.className = 'month-section';
+  section.innerHTML = `<div class="month-title">${months_fr[m]} <span class="month-num">${String(parseInt(m)+1).padStart(2,'0')}</span></div>`;
+
+  const table = document.createElement('table');
+  byMonth[m].forEach(({ date, idx }) => {
+    const group = rotation[idx];
+    const pills = group.map(pi =>
+      `<span class="pill"><span class="dot-sm" style="background:${colors[pi]}">${persons[pi][0]}</span>${persons[pi]}</span>`
+    ).join('');
+    const day = date.getDate();
+    const mon = months_fr[date.getMonth()];
+    table.innerHTML += `
+      <tr>
+        <td class="td-num">${globalNum++}</td>
+        <td class="td-date">${day} ${mon}<span class="day-label">Dimanche</span></td>
+        <td><div class="pills">${pills}</div></td>
+      </tr>`;
+  });
+
+  section.appendChild(table);
+  content.appendChild(section);
+});
+</script>
+</body>
+</html>
